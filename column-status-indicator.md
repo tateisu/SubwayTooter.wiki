@@ -13,5 +13,5 @@
 |G?|reading gap|scheduled|
 |G |reading gap|running|
 |G!|reading gap|closing|
-|S?|streaming|registered,but not listening yet.|
-|S |streaming|registered and WebSocket opened.|
+|(pulse)?|streaming|registered,but not listening yet.|
+|(pulse) |streaming|registered and WebSocket opened.|
