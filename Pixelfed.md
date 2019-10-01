@@ -5,6 +5,7 @@
 - ストリーミングAPIはない。STのカラム設定でオフるの推奨。
 - ハッシュタグカラムの中身が空。
 - 検索APIが404
+- ページネーション用のLinkヘッダーがない https://github.com/pixelfed/pixelfed/issues/1748
 
 ### Pixelfed固有の制限？
 - 返信ではない投稿には添付メディアが必須。
