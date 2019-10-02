@@ -1,5 +1,10 @@
 
-## Pixelfed 0.10.6
+## 2019/10/02
+Pixelfed対応やめました。
+https://github.com/tateisu/SubwayTooter/commit/0d17718402960ce30ab0b6f26fe9adf3d03c7aa2
+https://mastodon.juggler.jp/@tateisu/102892109755291872
+
+## Pixelfed 0.10.6 の調査
 
 ### たぶん未実装？
 - ストリーミングAPIはない。STのカラム設定でオフるの推奨。
