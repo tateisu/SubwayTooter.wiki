@@ -1,16 +1,24 @@
-When opening the post compose screen:
+### When opening the post compose screen:
+
 -(1) If "default account" is specified, open with it.
+
 -(2) If there is a pseudo accounts in the column in visible scroll range, select the account
+
 -(3) If all accounts in the column in visible scroll range is same, open with it.
+
 -(4) else, select the account
 
-Quick toot:
--(1) If "When using quick toot, omit account selection if possible" is disabled, select the account
--(2) If "default account" is specified, post with it.
--(3) If there is a pseudo accounts in the column in visible scroll range, select the account
--(4) If all accounts in the column in visible scroll range is same, post with it.
--(5) else, select the account
+### Quick toot:
 
+-(1) If "When using quick toot, omit account selection if possible" is disabled, select the account
+
+-(2) If "default account" is specified, post with it.
+
+-(3) If there is a pseudo accounts in the column in visible scroll range, select the account
+
+-(4) If all accounts in the column in visible scroll range is same, post with it.
+
+-(5) else, select the account
 
 The reason why quick toot has more check is that there is no opportunity to switch accounts after opening the post compose screen.
 
