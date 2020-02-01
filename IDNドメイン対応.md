@@ -1,0 +1,15 @@
+### Mastodon 3.1.0rc
+- 3.1.0rcからクライアントAPIの [Account](https://docs.joinmastodon.org/entities/account/).acct のホスト名部分にunicode表記のIDNドメインが出現する
+- 投稿中の [Mention](https://docs.joinmastodon.org/entities/mention/) のacctとurlのホスト名部分はpunycode 表記。
+- 投稿のcontent中のメンション部分は リンク先はpunycode表記。リンクテキストは@usernameのみでホスト名表記は含まれない
+
+### SubwayTooter 4.0.3での対応
+- アカウント追加時のサーバ名入力部分でIDNドメインのunicode表記も入力補完できるようにする
+- SavenAccount は hostAscii,hostPretty, acctAscii,acctPretty を持つ
+- TootAccount は hostAscii, acctAscii,acctPretty を持つ。
+- TootMention は acctAscii,acctPretty を持つ。
+- AcctColor (通称と色のDB) は acctAscii をキーとする。
+- 入力データがpunycodeでもunicodeでも上記プロパティが正しい内容になるよう解釈する。
+- 表示にはacctPretty を使い、それ以外にはacctAsciiを使う。
+- (WIP)メンションの入力補完時にIDNドメインを許容する。
+- (WIP)MFMのメンションのパース時にIDNドメインを許容する。
