@@ -10,7 +10,8 @@
 - TootAccount は hostAscii, acctAscii,acctPretty を持つ。
 - TootMention は acctAscii,acctPretty を持つ。
 - AcctColor (通称と色のDB) は acctAscii をキーとする。
-- 入力データがpunycodeでもunicodeでも上記プロパティが正しい内容になるよう解釈する。
+- 古いサーバとの互換性のため、入力データがpunycodeでもunicodeでも上記プロパティが正しい内容になるよう解釈する。
 - 表示にはacctPretty を使い、それ以外にはacctAsciiを使う。
 - (WIP)メンションの入力補完時にIDNドメインを許容する。
 - (WIP)MFMのメンションのパース時にIDNドメインを許容する。
+- (保留)サーバが新しければ返信作成時や入力補完時にIDNドメインを使用…できない。投稿画面中でのアカウント切り替えの際にサーバのバージョンが異なる時に多分うまくいかない
