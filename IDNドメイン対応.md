@@ -12,7 +12,7 @@
 - SavenAccount は hostAscii,hostPretty, acctAscii,acctPretty を持つ
 - TootAccount は hostAscii, acctAscii,acctPretty を持つ。
 - TootMention は acctAscii,acctPretty を持つ。
-- AcctColor (通称と色のDB) は acctAscii をキーとする。
+- AcctColor (「通称と色」のデータ) は acctAscii をキーとする。
 - 古いサーバとの互換性のため、入力データがpunycodeでもunicodeでも上記プロパティが正しい内容になるよう解釈する。
 - 表示にはacctPretty を使い、それ以外にはacctAsciiを使う。
 - メンションの入力補完時にIDNドメインを許容する。
