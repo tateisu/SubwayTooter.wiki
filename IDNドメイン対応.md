@@ -3,6 +3,7 @@
 - 投稿中の [Mention](https://docs.joinmastodon.org/entities/mention/) のacctとurlのホスト名部分はpunycode 表記。
 - 投稿のcontent中のメンション部分は リンク先はpunycode表記。リンクテキストは@usernameのみでホスト名表記は含まれない
 - 検索APIにacctを投げる場合、ホスト名部分はpunycodeでもunicodeでも同じ結果になる
+- ドメインブロックAPIは受け取ったホスト名を正規化(punycode化)する。同じ結果になる
 
 ### SubwayTooter 4.0.3での対応
 サーバと違ってクライアントの場合は表示の度に毎回変換するとかしたくないのでpunycodeのacctとunicodeのacctを両方保持するようにしたら、変更箇所がめっちゃ多くて大変だった。
