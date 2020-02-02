@@ -1,7 +1,7 @@
 ### Mastodon 3.1.0rc
 - 3.1.0rcからクライアントAPIの [Account](https://docs.joinmastodon.org/entities/account/).acct のホスト名部分にunicode表記のIDNドメインが出現する
 - 投稿中の [Mention](https://docs.joinmastodon.org/entities/mention/) のacctとurlのホスト名部分はpunycode 表記。
-- 投稿のcontent中のメンション部分は リンク先はpunycode表記。リンクテキストは@usernameのみでホスト名表記は含まれない
+- 投稿本文HTMLのメンション部分のリンクのテキストは@usernameのみでホスト名表記は含まれない。リンク先URLはpunycode表記。
 - 検索APIにacctを投げる場合、ホスト名部分はpunycodeでもunicodeでも同じ結果になる
 - ドメインブロックAPIは受け取ったホスト名を正規化(punycode化)する。同じ結果になる
 
