@@ -9,9 +9,9 @@
 サーバと違ってクライアントの場合は表示の度に毎回変換するとかしたくないのでpunycodeのacctとunicodeのacctを両方保持するようにしたら、変更箇所がめっちゃ多くて大変だった。
 
 - アカウント追加時のサーバ名入力部分でIDNドメインのunicode表記も入力補完できるようにする
-- SavenAccount は hostAscii,hostPretty, acctAscii,acctPretty を持つ
-- TootAccount は hostAscii, acctAscii,acctPretty を持つ。
-- TootMention は acctAscii,acctPretty を持つ。
+- ~~SavenAccount は hostAscii,hostPretty, acctAscii,acctPretty を持つ~~
+- ~~TootAccount は hostAscii, acctAscii,acctPretty を持つ。~~
+- ~~TootMention は acctAscii,acctPretty を持つ。~~
 - AcctColor (「通称と色」のデータ) は acctAscii をキーとする。
 - 古いサーバとの互換性のため、入力データがpunycodeでもunicodeでも上記プロパティが正しい内容になるよう解釈する。
 - 表示にはacctPretty を使い、それ以外にはacctAsciiを使う。
