@@ -17,7 +17,7 @@
 - 表示にはacct.pretty を使い、それ以外にはacct.asciiを使う。
 - AcctColor (「通称と色」のデータ) は acct.ascii をキーとする。表示はnicknameがnullか空ならacct.prettyを補う。
 - メンションの入力補完時にIDNドメインを許容する。
-- 返信作成時の初期入力のメンションにIDNドメインを使う。
+- ~~返信作成時の初期入力のメンションにIDNドメインを使う。~~ やめた
 ### 保留
 - MFMのメンションのパース時にIDNドメインを許容する？ Misskey本家のMFMが対応してないので保留。過去の投稿でメンション直後に日本語が使われる場合を考慮すると無理なのでは。なおMisskeyはパースした後にpunycodeならIDNドメインに変換して表示する。 https://github.com/syuilo/misskey/issues/5826
 - 投稿入力時のメンション補完。STでは「補完の候補にIDNドメインも表記するが、選択するとpunycodeに変換して入力する」ことにした。この挙動は直感的ではないが、古いサーバやMisskeyでも問題がでない。 https://mastodon.juggler.jp/@tateisu/103596858400541505
