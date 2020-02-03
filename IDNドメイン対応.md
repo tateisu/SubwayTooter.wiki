@@ -12,11 +12,12 @@
 - ~~SavenAccount は hostAscii,hostPretty, acctAscii,acctPretty を持つ~~
 - ~~TootAccount は hostAscii, acctAscii,acctPretty を持つ。~~
 - ~~TootMention は acctAscii,acctPretty を持つ。~~
-- AcctColor (「通称と色」のデータ) は acctAscii をキーとする。
+- Hostクラス、Acctクラスを導入。それぞれascii,prettyプロパティを持つ。Host.asciiはtoLowerCase(Locale.JAPAN)される。
 - 古いサーバとの互換性のため、入力データがpunycodeでもunicodeでも上記プロパティが正しい内容になるよう解釈する。
-- 表示にはacctPretty を使い、それ以外にはacctAsciiを使う。
+- 表示にはacct.pretty を使い、それ以外にはacct.asciiを使う。
+- AcctColor (「通称と色」のデータ) は acct.ascii をキーとする。表示はnicknameがnullか空ならacct.prettyを補う。
 - メンションの入力補完時にIDNドメインを許容する。
-
+- 返信作成時の初期入力のメンションにIDNドメインを使う。
 ### 保留
 - MFMのメンションのパース時にIDNドメインを許容する？ Misskey本家が対応してないので保留。
-- サーバが新しければ返信作成時の初期入力状態のメンションにIDNドメインを使用したいが、投稿画面中でのアカウント切り替えの際にサーバのバージョンが異なる時に多分うまくいかない
+- メンションにIDNドメインを使うのは古いサーバと互換性がないが、IDNドメインじたいあまり使われてないので問題視する人は少ないだろう。なんならアプリ設定で切り替えたいところだ
