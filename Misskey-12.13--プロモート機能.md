@@ -2,7 +2,7 @@
 ### 機能の概要
 - Misskey 12.13以降では管理者やモデレータは投稿をプロモートできる。 `/api/admin/promo/create API {"noteId":"xxxx","expiresAt":1587737676724,"i":"**"}`
 - 作成後はタイムライン取得APIのレスポンスの投稿リストの4つ目にプロモ投稿が含まれる。ホームにもソーシャルにもグローバルにも出る。ページングしても出る。
-- その投稿には `"_prId_":"(ID文字列)"` が含まれる。 https://github.com/syuilo/misskey/tree/master/src/server/api/common のinject-なんたらを見る限りID文字列はただの乱数の模様。これは`_featuredId_`も同様。
+- その投稿には `"_prId_":"(ID文字列)"` が含まれる。 https://github.com/syuilo/misskey/tree/master/src/server/api/common のinject-なんたらを見る限りID文字列はただの乱数で意味はない。 `_featuredId_`と同様だ。
 - 投稿を表示する時に`_prId_`があればPromotedマークと「再表示しない」ボタンをつける必要がある。でないと日時順でない投稿の混入に対してユーザからクレームが出る。
 - プロモートの一覧や解除のAPIはない。https://github.com/syuilo/misskey/tree/develop/src/server/api/endpoints/admin/promo には create しかない
 - 同じ投稿を複数回プロモートはできない。日数の再設定もできない。 `{ "message": "The note has already promoted.", "code": "ALREADY_PROMOTED", "id": "ae427aa2-7a41-484f-a18c-2c1104051604", "kind": "client" }`
