@@ -9,10 +9,11 @@
 - "Hide this note" は `/api/promo/read {"noteId":"xxx","i":"**"}` を呼び出す。
 
 ### 関連issue
-- プロモーション中のノートを管理できるページ https://github.com/syuilo/misskey/issues/6003
-- プロモート機能で日数を0にしてもエラーにならない https://github.com/syuilo/misskey/issues/5993
-- プロモート(プロモーション)を取り消しできるようにする https://github.com/syuilo/misskey/issues/6042
+- https://github.com/syuilo/misskey/issues/6003 プロモーション中のノートを管理できるページ 
+- https://github.com/syuilo/misskey/issues/5993 プロモート機能で日数を0にしてもエラーにならない 
+- https://github.com/syuilo/misskey/issues/6042 プロモート(プロモーション)を取り消しできるようにする 
 
 ### STの対応状況
-保留。
+promotedマークの表示は対応したい。でないとユーザからのクレームを招く。
+他は保留。
 
