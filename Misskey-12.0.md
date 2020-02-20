@@ -15,7 +15,7 @@
 別記。 https://github.com/tateisu/SubwayTooter/wiki/Misskey-12.13--%E3%83%97%E3%83%AD%E3%83%A2%E3%83%BC%E3%83%88%E6%A9%9F%E8%83%BD
 
 #### Featured投稿
-- タイムラインを読むと `_featuredId_` のついた投稿が出る。
+- タイムラインを読むとレスポンスの投稿の配列に  `_featuredId_` のついた投稿が出現する。
 - ユーザ操作による非表示化などの機能はない。
 - クライアントは投稿にFeaturedマークを表示する必要がある。でないと日時順じゃない投稿の混入についてユーザからクレームが出る。
 - https://github.com/syuilo/misskey/blob/develop/src/server/api/common/inject-featured.ts を見ると投稿はいくつかの条件で自動的に選ばれている模様。また `_featuredId_` の内容はただの乱数で特に意味はない模様。
