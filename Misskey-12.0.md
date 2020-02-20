@@ -11,6 +11,9 @@
 ####  プロモート機能(12.13以降)
 https://github.com/tateisu/SubwayTooter/wiki/Misskey-12.13--%E3%83%97%E3%83%AD%E3%83%A2%E3%83%BC%E3%83%88%E6%A9%9F%E8%83%BD
 
+#### featured投稿
+タイムラインを読むと _featuredId_ のついた投稿が出る。ユーザ操作での非表示などはない。クライアントは投稿にFeaturedマークを表示する必要があるらしい。
+
 #### リアクション絵文字の設定
 Misskey10時代のリアクション指定はなくなり、Unicode絵文字かカスタム絵文字ショートコードだけになった。 https://misskey.io/notes/83vg9ogogk 
 ユーザはWebUIのアカウント設定でリアクション絵文字を入力できる。
