@@ -1,11 +1,14 @@
 ## 対応済み
-- アンテナ一覧、アンテナTLカラム
+- アンテナ一覧、アンテナTLカラムの取得と表示
 - フォローリクエスト承認通知
 - Renoteの削除(既に対応済み)
-- notes/search API のページングに対応…しようとしたらAPIに問題あり https://github.com/syuilo/misskey/issues/6015
-- アンテナTLはuntilDateでのページングが使えない問題。(古いサーバに対応するため既存のTLではDate指定でのページングを行っているが、アンテナTLだけはページング処理を変える必要がある)
+- アンテナTLはsinceDate/untilDateでのページングが使えない問題。古いサーバに対応するため既存のTLではDate指定でのページングを行っていたが、アンテナTLだけはページング処理を変える必要があった。
 
 ## 未対応
+
+#### notes/search API のページングパラメータの変化
+- 実はST側の検索カラムでは以前はページングに対応していなかった
+- いい機会だし対応…しようとしたらAPIに問題あり https://github.com/syuilo/misskey/issues/6015
 
 #### アンテナの新規作成や編集
 - 単純にめんどくさい
@@ -25,9 +28,10 @@
 https://misskey.io/notes/83vg9ogogk 
 - ユーザはWebUIのアカウント設定でリアクション絵文字を入力できる。
 `https://misskey.io/api/i/update-client-setting {"name":"reactions","value":["👍",":chrome:","😆","🤔","😮","🎉","💢","😥","😇","🍔"],"i":"xxx"}`
-- この設定APIはWebUI固有で、設定値を読みだすAPIがないっぽい。 https://github.com/syuilo/misskey/issues/6044
+- https://github.com/syuilo/misskey/issues/6044 リアクション絵文字の設定値を取得できるAPIがない
+- 元々絵文字リアクションの追加にはSTは対応していなかった。上記issueが解決したタイミングで取り入れるか再検討する。
 
-
-
-
-
+#### ほか、以前から対応していないもの
+- メッセージ
+- ドライブ
+- グループ
