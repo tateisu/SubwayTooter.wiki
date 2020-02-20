@@ -11,5 +11,12 @@ Misskey 12.0
 - アンテナの新規作成や編集
 - [12.13以降のプロモート機能](https://github.com/tateisu/SubwayTooter/wiki/Misskey-12.13--%E3%83%97%E3%83%AD%E3%83%A2%E3%83%BC%E3%83%88%E6%A9%9F%E8%83%BD)
 
+- Misskey10時代のリアクション指定はなくなり、Unicode絵文字かカスタム絵文字ショートコードだけになった。
+ユーザはWebUIのアカウント設定でリアクション絵文字を入力できる。
+https://misskey.io/api/i/update-client-setting
+{"name":"reactions","value":["👍",":chrome:","😆","🤔","😮","🎉","💢","😥","😇","🍔"],"i":"xxx"}
+この設定APIはWebUI固有で、設定値を読みだすAPIがないっぽい。
+
+
 
 
