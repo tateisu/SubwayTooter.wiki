@@ -24,8 +24,10 @@
 - https://github.com/syuilo/misskey/blob/develop/src/server/api/common/inject-featured.ts を見ると投稿はいくつかの条件で自動的に選ばれている。また `_featuredId_` の内容はただの乱数で特に意味はない。
 
 #### リアクション絵文字の設定
-- Misskey10時代のリアクション指定はなくなり、Unicode絵文字かカスタム絵文字ショートコードだけになった。 
-https://misskey.io/notes/83vg9ogogk 
+- https://misskey.io/notes/83vg9ogogk 
+- Misskey v12のPR https://github.com/syuilo/misskey/pull/5712 から https://github.com/syuilo/misskey/blob/develop/src/misc/reaction-lib.ts に `convertLegacyReactions()` が含まれるようになった。
+- リアクションはUnicode絵文字かカスタム絵文字ショートコードだけになった。 
+- Misskey10時代のリアクション指定はサーバ側で自動的にUnicode絵文字リアクションに変換される。
 - ユーザはWebUIのアカウント設定でリアクション絵文字を入力できる。
 `https://misskey.io/api/i/update-client-setting {"name":"reactions","value":["👍",":chrome:","😆","🤔","😮","🎉","💢","😥","😇","🍔"],"i":"xxx"}`
 - https://github.com/syuilo/misskey/issues/6044 リアクション絵文字の設定値を取得できるAPIがない
