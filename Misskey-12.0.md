@@ -9,6 +9,7 @@
 #### notes/search API のページングパラメータの変化
 - 実はST側の検索カラムでは以前はページングに対応していなかった
 - いい機会だし対応…しようとしたらAPIに問題あり https://github.com/syuilo/misskey/issues/6015
+- offset と untilId の両方を指定すればESありなし両方でページングできるかも？
 
 #### アンテナの新規作成や編集
 - 単純にめんどくさい
