@@ -12,14 +12,16 @@
 https://github.com/tateisu/SubwayTooter/wiki/Misskey-12.13--%E3%83%97%E3%83%AD%E3%83%A2%E3%83%BC%E3%83%88%E6%A9%9F%E8%83%BD
 
 #### featured投稿
-タイムラインを読むと _featuredId_ のついた投稿が出る。ユーザ操作での非表示などはない。クライアントは投稿にFeaturedマークを表示する必要があるらしい。そうしないと日時順じゃない投稿の混入についてユーザからクレームが出る
+- タイムラインを読むと _featuredId_ のついた投稿が出る。
+- ユーザ操作による非表示化などの機能はない。
+- クライアントは投稿にFeaturedマークを表示する必要がある。でないと日時順じゃない投稿の混入についてユーザからクレームが出る。
 
 #### リアクション絵文字の設定
-Misskey10時代のリアクション指定はなくなり、Unicode絵文字かカスタム絵文字ショートコードだけになった。 https://misskey.io/notes/83vg9ogogk 
-ユーザはWebUIのアカウント設定でリアクション絵文字を入力できる。
+- Misskey10時代のリアクション指定はなくなり、Unicode絵文字かカスタム絵文字ショートコードだけになった。 
+https://misskey.io/notes/83vg9ogogk 
+- ユーザはWebUIのアカウント設定でリアクション絵文字を入力できる。
 `https://misskey.io/api/i/update-client-setting {"name":"reactions","value":["👍",":chrome:","😆","🤔","😮","🎉","💢","😥","😇","🍔"],"i":"xxx"}`
-この設定APIはWebUI固有で、設定値を読みだすAPIがないっぽい。
-リアクション絵文字の設定値を取得できるAPIがない https://github.com/syuilo/misskey/issues/6044
+- この設定APIはWebUI固有で、設定値を読みだすAPIがないっぽい。 https://github.com/syuilo/misskey/issues/6044
 
 
 
