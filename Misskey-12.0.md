@@ -10,7 +10,6 @@
 
 ####  プロモート機能(12.13以降)
 https://github.com/tateisu/SubwayTooter/wiki/Misskey-12.13--%E3%83%97%E3%83%AD%E3%83%A2%E3%83%BC%E3%83%88%E6%A9%9F%E8%83%BD
-[[Misskey 12.13 プロモート機能]]
 
 #### featured投稿
 - タイムラインを読むと `_featuredId_` のついた投稿が出る。
