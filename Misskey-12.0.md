@@ -21,7 +21,7 @@
 - タイムラインを読むとレスポンスの投稿の配列に  `_featuredId_` のついた投稿が出現する。
 - ユーザ操作による非表示化などの機能はない。
 - クライアントは投稿にFeaturedマークを表示する必要がある。でないと日時順じゃない投稿の混入についてユーザからクレームが出る。
-- https://github.com/syuilo/misskey/blob/develop/src/server/api/common/inject-featured.ts を見ると投稿はいくつかの条件で自動的に選ばれている模様。また `_featuredId_` の内容はただの乱数で特に意味はない模様。
+- https://github.com/syuilo/misskey/blob/develop/src/server/api/common/inject-featured.ts を見ると投稿はいくつかの条件で自動的に選ばれている。また `_featuredId_` の内容はただの乱数で特に意味はない。
 
 #### リアクション絵文字の設定
 - Misskey10時代のリアクション指定はなくなり、Unicode絵文字かカスタム絵文字ショートコードだけになった。 
