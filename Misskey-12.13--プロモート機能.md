@@ -1,5 +1,6 @@
 
 ### 機能の概要
+- 正確には「プロモーションノート機能」。 Misskey 12.13から導入された。 https://github.com/syuilo/misskey/blob/develop/CHANGELOG.md#12130-20200218 
 - Misskey 12.13以降では管理者やモデレータは投稿をプロモートできる。 `/api/admin/promo/create API {"noteId":"xxxx","expiresAt":1587737676724,"i":"**"}`
 - 作成後はタイムライン取得APIのレスポンスの投稿リストの4つ目にプロモ投稿が含まれる。ホームにもソーシャルにもグローバルにも出る。ページングしても出る。
 - その投稿には `"_prId_":"(ID文字列)"` が含まれる。 https://github.com/syuilo/misskey/tree/master/src/server/api/common のinject-なんたらを見る限りID文字列はただの乱数で意味はない。 `_featuredId_`と同様だ。
