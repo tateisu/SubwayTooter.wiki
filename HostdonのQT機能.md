@@ -15,9 +15,17 @@
 
 ## STの対応
 
-検討中。
-
-- quoteかquote_id があればcontent末尾の QT: [...] を削る。
+#### 09d4a4cb
 - quoteかquote_id があれば引用表記をつける。
 - quoteがあればプレビューカードにそれを表示する。
+- プレビューカードを用意した&カード非表示設定がオフならcontent末尾の QT: [...] を削る。
+
+#### 検討中
+- 対応サーバの判別
+
+## その他
+- Hostdonは対応を延期した https://mstdn.hostdon.jp/@hostdon/103708257667065546
+- Fedibirdは対応検討中らしい https://fedibird.com/@noellabo/103708470283102425
+- Yuitoは対応サーバのリストをアプリ内に埋め込んでいるらしい。 https://odakyu.app/@ars42525/103708399937038674 この方法は非公開のテストサーバなどに対応できないためSTでは採用したくない。
+
 
