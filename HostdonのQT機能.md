@@ -15,7 +15,7 @@
 
 ## STの対応
 
-#### 09d4a4cb
+#### コミット https://github.com/tateisu/SubwayTooter/commit/09d4a4cbcbd96c1fefe512eaa2395befb9e1506a
 - quoteかquote_id があれば引用表記をつける。
 - quoteがあればプレビューカードにそれを表示する。
 - プレビューカードを用意した&カード非表示設定がオフならcontent末尾の QT: [...] を削る。
