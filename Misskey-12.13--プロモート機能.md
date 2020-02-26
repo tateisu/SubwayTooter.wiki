@@ -15,6 +15,6 @@
 - https://github.com/syuilo/misskey/issues/6042 プロモート(プロモーション)を取り消しできるようにする 
 
 ### STの対応状況
-- Promotedマークの表示は対応したい。でないとユーザからのクレームを招く。
+- 日時の揃わない投稿が唐突に登場するとユーザからのクレームを招くので、Promotedマークの表示は対応した。https://github.com/tateisu/SubwayTooter/commit/0ae804a4dc32cbe864e00b96d590b9b819ecde10
 - 他は保留。
 
