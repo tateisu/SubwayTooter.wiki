@@ -89,16 +89,15 @@
 管理UIはAPIではなく設定画面だし、作用はホームやリストTLの内容が変わるだけ。
 
 ### subscribe_account
-ユーザ設定画面で購読したらホームやリストに流せる機能。
+連合タイムラインの投稿をユーザで抽出してホームやリストに流す機能。
 - 公式ドキュメント： https://scrapbox.io/fedibird-guide/%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%81%AE%E8%B3%BC%E8%AA%AD
-- 連合タイムラインの投稿をユーザで抽出してホームやリストに流す機能。
-
 - 設定画面 https://fedibird.com/settings/account_subscribes
+
+WebUIのアカウント詳細からも設定できる。
 - POST https://fedibird.com/api/v1/accounts/58/subscribe
 - POST https://fedibird.com/api/v1/accounts/58/unsubscribe
 
-Relationship entityに以下の項目が追加される。
-
+現在の購読状態はRelationship entityに以下の項目が追加される。
 ```
 "account_subscribing":{
 	"-1": {
