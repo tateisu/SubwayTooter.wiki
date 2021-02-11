@@ -21,12 +21,10 @@
 お気に入りハッシュタグ機能。(公式ドキュメント不明)
 - ユーザ設定の https://fedibird.com/settings/favourite_tags でハッシュタグを追加する
 - 公式WebUIのサイドメニューにそのタグの項目が表示されて、タグTLを開きやすくなる。
-
-#### API
-
 - GET https://fedibird.com/api/v1/favourite_tags
 - 認証が必要
 
+#### レスポンス例
 ```
 [
   {
@@ -53,12 +51,10 @@
 
 - ユーザ設定の https://fedibird.com/settings/favourite_domains でAPドメインを追加する
 - 公式WebUIのサイドメニューにその項目が表示されて、ドメインTLを開きやすくなる。
-
-#### API
-
 - GET https://fedibird.com/api/v1/favourite_domains
 - 認証が必要
 
+#### レスポンス例
 ```
 [
   {
@@ -70,34 +66,36 @@
 ```
 
 ### status_expire
+投稿に特定のハッシュタグを追加することで、時間経過により投稿を自動的に削除する機能。
+
 - 公式ドキュメント： 不明
-- 投稿に特定のハッシュタグを追加することで、時間経過により投稿を自動的に削除する機能。
 - 公式WebUIにも関連UIはない。APIもない。
 
 ### follow_no_delivery
 - 公式ドキュメント： 不明
-- 詳細不明。
 - Relationship entity に delivery_following:false が見られる。
 
+詳細不明。
+
 ### follow_hashtag
-- ユーザ設定画面で購読したらホームやリストに流せる機能。
+ユーザ設定画面で購読したらホームやリストに流せる機能。
+
 - 公式ドキュメント https://scrapbox.io/fedibird-guide/%E3%83%8F%E3%83%83%E3%82%B7%E3%83%A5%E3%82%BF%E3%82%B0%E3%81%AE%E3%83%95%E3%82%A9%E3%83%AD%E3%83%BC
 - ユーザ設定 https://fedibird.com/settings/follow_tags
 
 フォローとなっているが購読機能の一つらしい。
 
 クライアントアプリで対応できることは特にないと思う。
-
 管理UIはAPIではなく設定画面だし、作用はホームやリストTLの内容が変わるだけ。
 
 ### subscribe_account
-- ユーザ設定画面で購読したらホームやリストに流せる機能。
+ユーザ設定画面で購読したらホームやリストに流せる機能。
 - 公式ドキュメント： https://scrapbox.io/fedibird-guide/%E3%82%A2%E3%82%AB%E3%82%A6%E3%83%B3%E3%83%88%E3%81%AE%E8%B3%BC%E8%AA%AD
-- フォローせずに購読する機能。連合タイムラインの投稿をユーザで抽出するような機能。
+- 連合タイムラインの投稿をユーザで抽出してホームやリストに流す機能。
 
 - 設定画面 https://fedibird.com/settings/account_subscribes
 - POST https://fedibird.com/api/v1/accounts/58/subscribe
-- POST /api/v1/accounts/58/unsubscribe
+- POST https://fedibird.com/api/v1/accounts/58/unsubscribe
 
 Relationship entityに以下の項目が追加される。
 
@@ -108,14 +106,14 @@ Relationship entityに以下の項目が追加される。
 	}
 }
 ```
--1は何だろう…？
+
+`-1`は何だろう…？
 
 
 ### subscribe_domain
 - ユーザ設定画面で購読したらホームやリストに流せる機能。
 - 公式ドキュメント https://scrapbox.io/fedibird-guide/%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%81%AE%E8%B3%BC%E8%AA%AD
 - ユーザ設定 https://fedibird.com/settings/domain_subscribes
-
 
 クライアントアプリで対応できることは特にないと思う。
 管理UIはAPIではなく設定画面だし、作用はホームやリストTLの内容が変わるだけ。
@@ -151,11 +149,11 @@ Relationship entityに以下の項目が追加される。
 「相互フォロー」公開範囲を利用できる。
 - 投稿時にvisibilityに"mutual"を指定する。作成された投稿のvisibilityは"limited"に変化するのがトリッキーなところ。circle_id が追加される。送り先を後から確認するのは/api/v1/statuses/{status_id}/mentioned_by で行う。返信する時はvisibility:limited,circle_id:nullで同じ送信先が維持される。
 
-- visibility=limitの場合、返信元投稿のcircle_idがnullかどうかでサークル選択肢の表記が変わる？
+- `visibility:"limit"`の場合、返信元投稿の `circle_id` がnullかどうかでサークル選択肢の表記が変わる？
 
 ### visibility_limited
 「限定」公開範囲を利用できる。
 
-- 投稿時にvisibility:"limited",circle_id]:xxx を指定する必要がある。
+- 投稿時に`visibility:"limited",circle_id:xxx` を指定する必要がある。
 - WebUIではサークルを指定しないと投稿できない。
 
