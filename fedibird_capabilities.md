@@ -144,7 +144,7 @@ WebUIのアカウント詳細からも設定できる。
 - WebUI https://fedibird.com/web/group_directory
 - GET https://fedibird.com/api/v1/group_directory?order=active&limit=20
 
-### visibilily_mutual
+### visibility_mutual
 「相互フォロー」公開範囲を利用できる。
 - 投稿時にvisibilityに"mutual"を指定する。作成された投稿のvisibilityは"limited"に変化するのがトリッキーなところ。circle_id が追加される。送り先を後から確認するのは/api/v1/statuses/{status_id}/mentioned_by で行う。返信する時はvisibility:limited,circle_id:nullで同じ送信先が維持される。
 
