@@ -129,3 +129,6 @@ payload (reaction entity)
 	"status_id":"106256591712106765"
 }
 ```
+
+## WebPush
+購読APIの data.alerts[] に "emoji_reaction" を追加することでプッシュ通知を受け取れる。
