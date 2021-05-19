@@ -4,7 +4,7 @@ Nightly fedibird の絵文字リアクション機能
 `GET https://nightly.fedibird.com/api/v1/instance`
 - fedibird_capabilities[] に "emoji_reaction" が含まれるなら対応サーバ
 
-## Status エンティティの表現
+## Status エンティティに追加されるデータ
 
 #### "emoji_reactioned" :boolean?
 自分がリアクション済みなら真
@@ -14,17 +14,17 @@ Nightly fedibird の絵文字リアクション機能
 ```
 [
 	{
-		"name":"👍",
-		"count":1, // 後述する理由で、0の場合にパーサは対応すること
-		"me":false // 自分がリアクションしたなら真
+		"name": "👍",
+		"count": 1, // 後述する理由で、0の場合にパーサは対応すること
+		"me": false // 自分がリアクションしたなら真
 	},
 	{
-		"name":"zzzsushi",
-		"count":1,
-		"me":true,
-		"url":"https://files-nightly.fedibird.com/custom_emojis/images/000/002/352/original/zzzsushi.png",
-		"static_url":"https://files-nightly.fedibird.com/custom_emojis/images/000/002/352/static/zzzsushi.png",
-		"domain":null // リモートの絵文字ならdomainが設定される
+		"name": "zzzsushi",
+		"count": 1,
+		"me": true,
+		"url": "https://files-nightly.fedibird.com/custom_emojis/images/000/002/352/original/zzzsushi.png",
+		"static_url": "https://files-nightly.fedibird.com/custom_emojis/images/000/002/352/static/zzzsushi.png",
+		"domain": null // リモートの絵文字ならdomainが設定される
 	}
 ]
 ```
@@ -36,7 +36,7 @@ Nightly fedibird の絵文字リアクション機能
 - Request URL: https://nightly.fedibird.com/api/v1/statuses/106245771772524935/emoji_reactions/zzzsushi
 - Request URL: https://nightly.fedibird.com/api/v1/statuses/106245771772524935/emoji_reactions/zzzsushi@domain
 - Status Code: 200 
-- response: new status
+- response: updated status
 
 - Emoji 13など、サーバが絵文字として認識しないnameを渡すと422エラーとなる
 
@@ -46,10 +46,12 @@ Nightly fedibird の絵文字リアクション機能
 - Request Method: POST
 - Request URL: https://nightly.fedibird.com/api/v1/statuses/106245771772524935/emoji_unreaction
 - Status Code: 200 
-- response: new status
+- response: updated status
 
-## 通知イベント(A)
-- userストリームに通知(notification)イベントがくる
+## userストリームのnotificationイベント
+- userストリームに通知イベントがくる。
+- 通知タイプは `emoji_reaction`。
+- クライアントはそれを通知TLに表示する他、各種TLに出ている投稿のリアクション内容を更新する。
 - ステータスの投稿者に送られる。
 - 自分でリアクションした時は通知は来ない
 - リアクション解除した時は通知は来ない
@@ -57,9 +59,9 @@ Nightly fedibird の絵文字リアクション機能
 
 ```
 {
-	"stream":["user"],
-	"event":"notification",
-	"payload":"..." 下記
+	"stream": ["user"],
+	"event": "notification",
+	"payload": "..." 下記
 }
 ```
 
@@ -67,82 +69,14 @@ Nightly fedibird の絵文字リアクション機能
 payload (notification entity)
 {
 	"id":"27804",
-	"type":"emoji_reaction",
-	"created_at":"2021-05-16T16:26:47.440Z",
-	"account":{
-		"id":"106245800227627389",
-		"username":"tateisu_test1",
-		"acct":"tateisu_test1","display_name":"",
-		"locked":false,
-		"bot":false,
-		"discoverable":null,
-		"group":false,
-		"created_at":"2021-05-16T00:00:00.000Z",
-		"note":"<p></p>",
-		"url":"https://nightly.fedibird.com/@tateisu_test1",
-		"avatar":"https://nightly.fedibird.com/avatars/original/missing.png",
-		"avatar_static":"https://nightly.fedibird.com/avatars/original/missing.png",
-		"header":"https://nightly.fedibird.com/headers/original/missing.png",
-		"header_static":"https://nightly.fedibird.com/headers/original/missing.png",
-		"followers_count":0,
-		"following_count":1,
-		"subscribing_count":0,
-		"statuses_count":0,
-		"last_status_at":null,
-		"emojis":[],
-		"fields":[]
-	},
+	"type": "emoji_reaction",
+	"created_at": "2021-05-16T16:26:47.440Z",
+	"account": {...},
 	"status":{
-		"id":"106245771772524935",
-		"created_at":"2021-05-16T16:17:00.264Z",
-		"in_reply_to_id":null,
-		"in_reply_to_account_id":null,
-		"sensitive":false,
-		"spoiler_text":"",
-		"visibility":"public",
-		"language":"ja",
-		"uri":"https://nightly.fedibird.com/users/tateisu/statuses/106245771772524935",
-		"url":"https://nightly.fedibird.com/@tateisu/106245771772524935",
-		"replies_count":0,
-		"reblogs_count":0,
-		"favourites_count":0,
-		"favourited":false,
-		"reblogged":false,
-		"muted":false,
-		"bookmarked":false,
-		"emoji_reactioned":true,
-		"pinned":false,
-		"content":"<p>a</p>",
-		"reblog":null,
-		"application":{ "name":"Web","website":null},
-		"account":{
-			"id":"106245769695846804",
-			"username":"tateisu",
-			"acct":"tateisu",
-			"display_name":"",
-			"locked":false,
-			"bot":false,
-			"discoverable":null,
-			"group":false,
-			"created_at":"2021-05-16T00:00:00.000Z",
-			"note":"<p></p>",
-			"url":"https://nightly.fedibird.com/@tateisu",
-			"avatar":"https://nightly.fedibird.com/avatars/original/missing.png",
-			"avatar_static":"https://nightly.fedibird.com/avatars/original/missing.png",
-			"header":"https://nightly.fedibird.com/headers/original/missing.png",
-			"header_static":"https://nightly.fedibird.com/headers/original/missing.png",
-			"followers_count":1,
-			"following_count":0,
-			"subscribing_count":0,
-			"statuses_count":1,
-			"last_status_at":"2021-05-16",
-			"emojis":[],
-			"fields":[]
-		},
-		"media_attachments":[],
-		"mentions":[],
-		"tags":[],
+		"account":{...},
+		...
 		"emojis":[],
+		"emoji_reactioned":true,
 		"emoji_reactions":[
 			{"name":"zzzsushi","count":1,"me":true,
 				"url":"https://files-nightly.fedibird.com/custom_emojis/images/000/002/352/original/zzzsushi.png",
@@ -151,9 +85,7 @@ payload (notification entity)
 			},
 			{"name":"🎆","count":1,"me":false}
 		],
-		"card":null,
-		"poll":null,
-		"quote":null
+		...
 	},
 	"emoji_reaction":{
 		"name":"🎆",
@@ -163,18 +95,31 @@ payload (notification entity)
 }
 ```
 
-## 通知イベント(B)
+## userストリームの emoji_reaction イベント
 - userストリームに emoji_reaction イベントが来る。
-- 「サーバ内のリアクションの他、外部からやってきたLikeやEmojiReactアクティビティも含め、サーバ上で処理されたリアクション全て」
+- 「サーバ上で処理されたリアクション全て」が送られてくる。
+- 自分が投げたリアクションに対しても発生する。
+- reaction entity中にstatus_idが含まれる。
 - meは設定されない。 読込済ステータスのリアクション集合とは適切にマージを行う必要がある。
+
+以下がどの順序で発生してもUIに問題がでないように作ること
+- 追加/削除APIへの応答
+- 自分の投稿についたリアクションの通知
+- emoji_reactionイベント
+
+例えばAPIの応答が返る前にemoji_reactionイベントが来るかもしれないし、自分の投稿についたリアクションの通知の前後にemoji_reactionイベントが来るかもしれない。
+
 
 ```
 {
-	"stream":["user"],
-	"event":"emoji_reaction",
-	"payload":"…"
+	"stream": ["user"],
+	"event": "emoji_reaction",
+	"payload": "…" // 下記
 }
-payload: 
+```
+
+```
+payload (reaction entity)
 {
 	"name":"majikayo",
 	"count":1, // リアクション削除時は0になる
