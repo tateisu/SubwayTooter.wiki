@@ -132,3 +132,10 @@ payload (reaction entity)
 
 ## WebPush
 購読APIの data.alerts[] に "emoji_reaction" を追加することでプッシュ通知を受け取れる。
+
+## 自分がリアクションした投稿の一覧
+- see https://fedibird.com/@noellabo/106260836928081303
+- GET /api/v1/emoji_reactions 
+- emojisにUnicode絵文字かshortcode（複数or）を指定すると絞り込めます。
+- curl -XGET -H "Authorization: Bearer XXXXXXXX" https://fedibird.com/api/v1/emoji_reactions -d "emojis[]=🎉" -d "emojis[]=nnaa"
+
