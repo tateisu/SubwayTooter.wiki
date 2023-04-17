@@ -1,12 +1,10 @@
-Simeji Mushroom Plug-in API is designed by Simeji IME, it used to help text input / transformation with plug-in apps.
-Subway Tooter allow you to use external apps those assist text input via `Simeji Mushroom Plug-in API`.
+`Simeji Mushroom Plug-in API` is designed by Simeji IME, it used to assist text input by various plug-in apps via intent-based API. Subway Tooter supports it API.
 
-Simeji Mushroom Plug-in API は Simeji IME によって設計されており、プラグイン アプリでのテキスト入力/変換を支援するために使用されます。
-Subway Tooter では `Simeji Mushroom Plug-in API` を介して、テキスト入力を支援する外部アプリを使用できます。
+`Simeji Mushroom Plug-in API` は Simeji IME によって設計され、インテントベースの API を介してさまざまなプラグイン アプリによるテキスト入力を支援するために使用されます。サブウェイトゥーターはそのAPIをサポートしています。
 
-see also: https://www.sophia-it.com/content/%E3%83%9E%E3%83%83%E3%82%B7%E3%83%A5%E3%83%AB%E3%83%BC%E3%83%A0%E3%82%A2%E3%83%97%E3%83%AA
+more details about API: https://www.sophia-it.com/content/%E3%83%9E%E3%83%83%E3%82%B7%E3%83%A5%E3%83%AB%E3%83%BC%E3%83%A0%E3%82%A2%E3%83%97%E3%83%AA
 
-## app list
+## plug-in app list
 
 ### NowPlaying4Droid
 - https://play.google.com/store/apps/details?id=com.geckour.nowplaying4droid
