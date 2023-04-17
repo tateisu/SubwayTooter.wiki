@@ -5,6 +5,8 @@
 more details about API: https://www.sophia-it.com/content/%E3%83%9E%E3%83%83%E3%82%B7%E3%83%A5%E3%83%AB%E3%83%BC%E3%83%A0%E3%82%A2%E3%83%97%E3%83%AA
 
 ## plug-in app list
+- NOTICE: Some apps are not available on your OS version, device, store region.
+- 注意: 一部のアプリは、お使いの OS バージョン、デバイス、ストアの地域では利用できません。
 
 ### NowPlaying4Droid
 - https://play.google.com/store/apps/details?id=com.geckour.nowplaying4droid
